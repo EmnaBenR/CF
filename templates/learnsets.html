@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>My Learn Sets</h1>
+
+<!-- CREATE NEW LEARN SET -->
+<form method="POST" action="/create-set">
+  <input name="name" placeholder="New Learn Set" required>
+  <button>Create</button>
+</form>
+
+<hr>
+
+<div class="cards">
+  {% for s in sets %}
+  <div class="card">
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.cards|length }} Cards</p>
+
+    <!-- ADD CARD TO THIS SET -->
+    <form method="POST" action="/add-card" class="add-card-form">
+      <input type="hidden" name="set" value="{{ s.name }}">
+
+      <input
+        type="text"
+        name="title"
+        placeholder="Card title"
+        required
+      >
+
+      <textarea
+        name="body"
+        placeholder="Card body"
+        required
+      ></textarea>
+
+      <input
+        type="text"
+        name="answer"
+        placeholder="Answer"
+        required
+      >
+
+      <button type="submit">Add Card</button>
+    </form>
+
+    <!-- SHOW CARDS (HISTORY) -->
+    {% if s.cards %}
+    <ul class="card-history">
+      {% for c in s.cards %}
+        <li>
+          <strong>{{ c.title }}</strong><br>
+          <small>{{ c.body }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="hint">No cards yet</p>
+    {% endif %}
+
+    <!-- START QUIZ (GAMES) -->
+    {% if s.cards|length >= 2 %}
+      <button onclick="location.href='/games?set={{ s.name }}'">
+        Start Quiz
+      </button>
+    {% else %}
+      <p class="hint">Add at least 2 cards to start quiz</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

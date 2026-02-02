@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Quiz</h1>
+
+{% if error %}
+  <p>{{ error }}</p>
+{% else %}
+
+<div class="quiz-box">
+
+  <div class="quiz-question">
+    <h2>{{ question.title }}</h2>
+    <p>{{ question.body }}</p>
+  </div>
+
+  <div class="quiz-answers">
+    {% for opt in options %}
+      <button
+        type="button"
+        class="quiz-answer"
+        data-answer="{{ opt }}"
+      >
+        {{ opt }}
+      </button>
+    {% endfor %}
+  </div>
+
+  <button id="submit-btn" style="margin-top:20px;">Submit</button>
+
+</div>
+
+<script>
+let selectedAnswer = null
+const correctAnswer = "{{ question.answer }}"
+
+// select answer (NO evaluation yet)
+document.querySelectorAll(".quiz-answer").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".quiz-answer").forEach(b =>
+      b.classList.remove("selected")
+    )
+    btn.classList.add("selected")
+    selectedAnswer = btn.dataset.answer
+  })
+})
+
+// submit answer
+document.getElementById("submit-btn").addEventListener("click", async () => {
+  if (!selectedAnswer) return
+
+  const res = await fetch("/games/answer", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `selected=${encodeURIComponent(selectedAnswer)}&correct=${encodeURIComponent(correctAnswer)}`
+  })
+
+  const data = await res.json()
+
+  document.querySelectorAll(".quiz-answer").forEach(btn => {
+    if (btn.dataset.answer === correctAnswer) {
+      btn.classList.add("correct")
+    } else {
+      btn.classList.add("wrong")
+    }
+    btn.disabled = true
+  })
+})
+</script>
+
+{% endif %}
+{% endblock %}

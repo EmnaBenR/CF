@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1>Learning History</h1>
+
+{% for s in sets %}
+<div class="card">
+  <h3>{{ s.name }}</h3>
+  <p>{{ s.cards|length }} cards learned</p>
+</div>
+{% endfor %}
+
+{% endblock %}

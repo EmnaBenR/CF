@@ -1,0 +1,14 @@
+{
+  "sets": [
+    {
+      "name": "spain",
+      "cards": [
+        {
+          "title": "capital",
+          "body": "madrid",
+          "answer": "madrid is actually the capital of spain"
+        }
+      ]
+    }
+  ]
+}
